@@ -22,7 +22,7 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
         // =====================================================================
         // SCRIPT VERSION
         // =====================================================================
-        var SCRIPT_VERSION = '4.3.40';
+        var SCRIPT_VERSION = '5.0.0';
         
         // =====================================================================
         // THERMOSTAT OPTIONS CONFIGURATION (v4.3.9)
@@ -40,64 +40,11 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
         var QUOTE_HTML_FOLDER_ID = 21719365;
 
         // =====================================================================
-        // PRODUCT IMAGE SPECIFICATIONS (v3.7.0)
-        // =====================================================================
-        /*
-         * PRODUCT IMAGE SPECIFICATIONS FOR NETSUITE FILE CABINET
-         * 
-         * Ideal dimensions: 400px x 400px (square)
-         * Minimum dimensions: 200px x 200px
-         * Maximum dimensions: 800px x 800px
-         * Aspect ratio: 1:1 (square) or 4:3 (landscape) preferred
-         * File format: JPG or PNG (PNG recommended for transparency)
-         * File size: Under 500KB for optimal loading
-         * Resolution: 72-150 DPI (web standard)
-         * 
-         * Images are displayed at max 200px x 200px in product cards
-         * but higher resolution (400px) recommended for retina displays
-         * and quality rendering across devices.
-         * 
-         * Upload images to NetSuite File Cabinet and reference using
-         * the custitem_prod_image field on item records (file internal ID).
-         */
-
-        // =====================================================================
         // BRAND CONFIGURATION
         // =====================================================================
         /**
          * Nu-Heat Logo PNG - Base64 encoded 600px PNG
-         * v4.3.1: Clean base64 PNG logo at 600px width, display size 120px header / 80px footer (inline styles)
-         * 
-         * IMPORTANT: NetSuite BFO PDF Renderer SVG Compatibility Notes:
-         * ============================================================
-         * 1. SIZE CONSIDERATIONS:
-         *    - Keep SVG file size under 100KB for reliable rendering
-         *    - Use viewBox for scalability, not fixed width/height
-         *    - Recommended viewBox dimensions: 200-400px width for logos
-         * 
-         * 2. SVG FEATURES TO AVOID (not supported by BFO):
-         *    - CSS animations and transitions
-         *    - filter effects (blur, drop-shadow, etc.)
-         *    - clipPath with complex shapes
-         *    - mask elements
-         *    - foreignObject elements
-         *    - External references (use, image with external href)
-         *    - JavaScript in SVG
-         *    - Complex gradients (simple linear/radial OK but may vary)
-         * 
-         * 3. SAFE SVG FEATURES FOR BFO:
-         *    - Basic shapes (rect, circle, ellipse, line, polyline, polygon)
-         *    - Path elements with standard commands (M, L, C, Q, A, Z)
-         *    - Text elements with web-safe fonts
-         *    - Fill and stroke with solid colors
-         *    - Simple transforms (translate, rotate, scale)
-         *    - Inline styles or presentation attributes
-         * 
-         * 4. DATA URI ENCODING:
-         *    - Use URL encoding (%3C for <, %3E for >, %23 for #, etc.)
-         *    - Avoid base64 for SVG when possible (URL encoding is smaller)
-         *    - Ensure proper MIME type: data:image/svg+xml
-         * 
+         *
          * The leaf element is positioned above the 'ü' in Nü-Heat as per brand guidelines.
          */
         const NUHEAT_LOGO_BASE64 = "data:image/png;base64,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";
@@ -334,9 +281,7 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
          */
         function hasHeatPumpUnit(lineItems) {
             return lineItems.some(function(item) {
-                var productTypeId = parseInt(item.productTypeRaw || item.productType || '0', 10);
-                // HP Unit ID is 27
-                return productTypeId === 27;
+                return getProductTypeId(item) === 27;
             });
         }
 
@@ -348,8 +293,7 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
          */
         function filterItemsByProductTypeId(items, typeIds) {
             return items.filter(function(item) {
-                var productTypeId = parseInt(item.productTypeRaw || item.productType || '0', 10);
-                return typeIds.indexOf(productTypeId) !== -1;
+                return typeIds.indexOf(getProductTypeId(item)) !== -1;
             });
         }
 
@@ -361,8 +305,7 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
          */
         function getItemsExcluding(items, excludeTypeIds) {
             return items.filter(function(item) {
-                var productTypeId = parseInt(item.productTypeRaw || item.productType || '0', 10);
-                return excludeTypeIds.indexOf(productTypeId) === -1;
+                return excludeTypeIds.indexOf(getProductTypeId(item)) === -1;
             });
         }
 
@@ -384,6 +327,44 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
         }
 
         // =====================================================================
+        // SHARED HELPERS
+        // =====================================================================
+
+        /**
+         * Get numeric product type ID from an item
+         */
+        function getProductTypeId(item) {
+            return parseInt(item.productTypeRaw || item.productType || '0', 10);
+        }
+
+        /**
+         * Filter items for rendering in a category section.
+         * Excludes items with excluded product categories and items
+         * whose product type ID isn't in the specified category map.
+         */
+        function filterForRender(items, categoryKey) {
+            var allowedIds = PRODUCT_CATEGORY_MAP[categoryKey];
+            return items.filter(function(item) {
+                if (hasExcludedCategory(item)) return false;
+                var id = getProductTypeId(item);
+                return !(id > 0 && allowedIds.indexOf(id) === -1);
+            });
+        }
+
+        /**
+         * Split a '*'-delimited field value into trimmed array
+         */
+        function splitField(value) {
+            return value ? value.split('*').map(function(v) { return v.trim(); }) : [];
+        }
+
+        // Reusable SVG icon strings
+        var SVG_CHECKMARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>';
+        var SVG_IMAGE_PLACEHOLDER = '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+        var SVG_EXTERNAL_LINK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+        var SVG_MINI_PLACEHOLDER = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+
+        // =====================================================================
         // HEATING BY ROOM - DELIMITED DATA PARSING (v3.8.0)
         // =====================================================================
         /**
@@ -400,13 +381,13 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             }
             
             // Split each field by '*' delimiter and filter empty values
-            var rooms = roomsData.rooms ? roomsData.rooms.split('*').map(function(r) { return r.trim(); }) : [];
-            var levels = roomsData.levels ? roomsData.levels.split('*').map(function(l) { return l.trim(); }) : [];
-            var areas = roomsData.areas ? roomsData.areas.split('*').map(function(a) { return a.trim(); }) : [];
-            var solutions = roomsData.solutions ? roomsData.solutions.split('*').map(function(s) { return s.trim(); }) : [];
-            var controls = roomsData.controls ? roomsData.controls.split('*').map(function(c) { return c.trim(); }) : [];
-            var temps = roomsData.temps ? roomsData.temps.split('*').map(function(t) { return t.trim(); }) : [];
-            var manifolds = roomsData.manifolds ? roomsData.manifolds.split('*').map(function(m) { return m.trim(); }) : [];
+            var rooms = splitField(roomsData.rooms);
+            var levels = splitField(roomsData.levels);
+            var areas = splitField(roomsData.areas);
+            var solutions = splitField(roomsData.solutions);
+            var controls = splitField(roomsData.controls);
+            var temps = splitField(roomsData.temps);
+            var manifolds = splitField(roomsData.manifolds);
             
             // If no rooms, return empty
             if (rooms.length === 0 || (rooms.length === 1 && rooms[0] === '')) {
@@ -536,17 +517,8 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                 return '';
             }
             
-            // Step 1: Clean the input value (remove quotes)
             var rawValue = String(fileIdOrPath);
             var cleanValue = cleanFileIdValue(fileIdOrPath);
-            
-            log.debug('FILE_LOAD_STEP1', 'Input cleaning: raw="' + rawValue + '" → clean="' + cleanValue + '"');
-            debugLog('FileLoadStep1', 'Cleaned input value', { 
-                raw: rawValue, 
-                clean: cleanValue,
-                rawLength: rawValue.length,
-                cleanLength: cleanValue.length
-            });
             
             if (!cleanValue) {
                 log.debug('FILE_LOAD_EMPTY_AFTER_CLEAN', 'Value is empty after cleaning');
@@ -556,93 +528,32 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             try {
                 var fileObj;
                 
-                // Step 2: Determine if it's a numeric ID
                 var numericId = parseInt(cleanValue, 10);
                 var isNumericId = !isNaN(numericId) && numericId > 0 && String(numericId) === cleanValue;
-                
-                log.debug('FILE_LOAD_STEP2', 'ID check: value="' + cleanValue + '", parsed=' + numericId + ', isNumeric=' + isNumericId);
-                debugLog('FileLoadStep2', 'Checking if numeric ID', { 
-                    value: cleanValue, 
-                    parsedId: numericId, 
-                    isNumeric: isNumericId 
-                });
-                
-                // Step 3: Load the file
+
                 if (isNumericId) {
-                    // Load by numeric file ID
-                    log.debug('FILE_LOAD_STEP3', 'Attempting file.load({ id: ' + numericId + ' })');
-                    debugLog('FileLoadStep3', 'Loading file by ID', { fileId: numericId });
-                    
                     fileObj = file.load({ id: numericId });
-                    
                 } else if (cleanValue.indexOf('/') !== -1 || cleanValue.indexOf('.') !== -1) {
-                    // Load by file path
                     var filePath = cleanValue;
                     if (filePath.charAt(0) !== '/') {
                         filePath = '/' + filePath;
                     }
-                    
-                    log.debug('FILE_LOAD_STEP3', 'Attempting file.load({ path: "' + filePath + '" })');
-                    debugLog('FileLoadStep3', 'Loading file by path', { filePath: filePath });
-                    
                     fileObj = file.load({ path: filePath });
-                    
                 } else {
-                    // Try as string ID
-                    log.debug('FILE_LOAD_STEP3', 'Unknown format, trying file.load({ id: "' + cleanValue + '" })');
-                    debugLog('FileLoadStep3', 'Loading file by string ID', { fileId: cleanValue });
-                    
                     fileObj = file.load({ id: cleanValue });
                 }
                 
-                // Step 4: Extract file URL and properties
                 if (fileObj) {
                     var fileUrl = fileObj.url;
-                    var fileName = fileObj.name;
-                    var fileType = fileObj.fileType;
-                    var isOnline = fileObj.isOnline;
-                    
-                    log.debug('FILE_LOAD_STEP4', 'File loaded - name="' + fileName + '", type=' + fileType + ', url=' + fileUrl);
-                    debugLog('FileLoadStep4', 'File loaded successfully', { 
-                        name: fileName,
-                        type: fileType,
-                        url: fileUrl,
-                        isOnline: isOnline
-                    });
-                    
-                    // Check if URL is valid
                     if (fileUrl) {
-                        log.debug('FILE_LOAD_SUCCESS', 'Returning URL: ' + fileUrl);
-                        debugLog('FileLoadSuccess', 'File URL ready', { url: fileUrl });
-                        
-                        // Note about CORS/availability
-                        if (!isOnline) {
-                            log.debug('FILE_CORS_NOTE', 'File may need "Available Without Login" flag in NetSuite for external access');
-                            debugLog('FileLoadNote', 'File may need "Available Without Login" flag', { isOnline: isOnline });
-                        }
-                        
                         return fileUrl;
-                    } else {
-                        log.debug('FILE_LOAD_NO_URL', 'File loaded but URL is empty/null');
-                        debugLog('FileLoadWarning', 'File loaded but URL is empty', { name: fileName });
                     }
                 }
                 
             } catch (loadError) {
-                log.debug('FILE_LOAD_ERROR', 
-                    'file.load() failed for "' + cleanValue + '": ' + loadError.message);
-                debugLog('FileLoadError', 'file.load() failed', { 
-                    input: cleanValue, 
-                    error: loadError.message,
-                    errorName: loadError.name
-                });
-                
-                // Step 5: Fallback - try search for the file
+                // Fallback - try search for the file
                 if (!isNaN(parseInt(cleanValue, 10))) {
                     try {
-                        log.debug('FILE_LOAD_FALLBACK', 'Trying search fallback for file ID: ' + cleanValue);
-                        debugLog('FileLoadFallback', 'Attempting file search', { fileId: cleanValue });
-                        
                         var fileSearch = search.create({
                             type: 'file',
                             filters: [
@@ -655,31 +566,16 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                         
                         if (searchResults && searchResults.length > 0) {
                             var searchUrl = searchResults[0].getValue({ name: 'url' });
-                            var searchName = searchResults[0].getValue({ name: 'name' });
-                            
-                            log.debug('FILE_SEARCH_RESULT', 'Found via search: name="' + searchName + '", url=' + searchUrl);
-                            debugLog('FileSearchSuccess', 'Found file via search', { 
-                                name: searchName, 
-                                url: searchUrl 
-                            });
-                            
                             if (searchUrl) {
                                 return searchUrl;
                             }
-                        } else {
-                            log.debug('FILE_SEARCH_EMPTY', 'No results from file search');
-                            debugLog('FileSearchEmpty', 'No search results', { fileId: cleanValue });
                         }
-                        
                     } catch (searchError) {
-                        log.debug('FILE_SEARCH_ERROR', 'File search failed: ' + searchError.message);
-                        debugLog('FileSearchError', 'Search fallback failed', { error: searchError.message });
+                        // Search fallback failed
                     }
                 }
             }
             
-            log.debug('FILE_LOAD_FINAL', 'No URL resolved for: ' + rawValue);
-            debugLog('FileLoadFailed', 'Could not resolve file URL', { input: rawValue });
             return '';
         }
 
@@ -837,11 +733,11 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             // Image
             if (item.imageUrl) {
                 html += '    <div class="mini-card-image">\n';
-                html += '        <img src="' + escapeHtml(item.imageUrl) + '" alt="' + escapeHtml(item.productName) + '" onerror="this.style.display=\'none\'; this.parentElement.innerHTML=\'<div class=mini-card-image-placeholder><svg width=32 height=32 viewBox=0 0 24 24 fill=none stroke=#ccc stroke-width=1><rect x=3 y=3 width=18 height=18 rx=2 ry=2/><circle cx=8.5 cy=8.5 r=1.5/><polyline points=21 15 16 10 5 21/></svg></div>\';">\n';
+                html += '        <img src="' + escapeHtml(item.imageUrl) + '" alt="' + escapeHtml(item.productName) + '" onerror="this.style.display=\'none\';">\n';
                 html += '    </div>\n';
             } else {
                 html += '    <div class="mini-card-image">\n';
-                html += '        <div class="mini-card-image-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>\n';
+                html += '        <div class="mini-card-image-placeholder">' + SVG_MINI_PLACEHOLDER + '</div>\n';
                 html += '    </div>\n';
             }
             
@@ -865,7 +761,7 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             
             // View more link — v4.3.40: only show if product info link exists
             if (item.productInfoLink) {
-                html += '    <a href="' + escapeHtml(item.productInfoLink) + '" target="_blank" rel="noopener noreferrer" class="mini-card-link">View more details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>\n';
+                html += '    <a href="' + escapeHtml(item.productInfoLink) + '" target="_blank" rel="noopener noreferrer" class="mini-card-link">View more details ' + SVG_EXTERNAL_LINK + '</a>\n';
             }
             
             html += '</div>\n';
@@ -1259,30 +1155,6 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                 hasSolar: groupedItems['Solar thermal'].length > 0
             };
             
-            // Log complete section visibility summary
-            debugLog('SectionVisibility', 'Section display summary', {
-                Header: 'ALWAYS SHOW',
-                TrustBadges: 'ALWAYS SHOW',
-                TopTotal: 'ALWAYS SHOW',
-                QuickLinks: (groupedItems['Underfloor heating'].length + groupedItems['Heat Pump'].length + 
-                            groupedItems['Solar thermal'].length + groupedItems['Commissioning'].length) > 0 ? 'SHOW' : 'HIDE',
-                UFHProducts: groupedItems['Underfloor heating'].length > 0 ? 'SHOW (' + groupedItems['Underfloor heating'].length + ' items)' : 'HIDE (0 items)',
-                HeatPumpProducts: groupedItems['Heat Pump'].length > 0 ? 'SHOW (' + groupedItems['Heat Pump'].length + ' items)' : 'HIDE (0 items)',
-                SolarProducts: groupedItems['Solar thermal'].length > 0 ? 'SHOW (' + groupedItems['Solar thermal'].length + ' items)' : 'HIDE (0 items)',
-                Commissioning: groupedItems['Commissioning'].length > 0 ? 'SHOW (' + groupedItems['Commissioning'].length + ' items)' : 'HIDE (0 items)',
-                OtherItems: groupedItems['Other'].length > 0 ? 'SHOW (' + groupedItems['Other'].length + ' items)' : 'HIDE (0 items)',
-                TotalSection: 'ALWAYS SHOW',
-                ProjectSpecifications: (quoteData.hasRooms || quoteData.hasPerformance || quoteData.hasEstimatorNotes || quoteData.hasImportantNotes) ? 'SHOW' : 'HIDE',
-                RoomsTable: quoteData.hasRooms ? 'SHOW' : 'HIDE',
-                PerformanceEstimates: quoteData.hasPerformance ? 'SHOW' : 'HIDE',
-                ImportantInfo: (quoteData.hasImportantNotes || quoteData.hasEstimatorNotes) ? 'SHOW' : 'HIDE',
-                DesignImportance: 'ALWAYS SHOW',
-                Upgrades: 'ALWAYS SHOW',
-                NextSteps: 'ALWAYS SHOW',
-                CTABanner: 'ALWAYS SHOW',
-                Footer: 'ALWAYS SHOW'
-            });
-            
             return quoteData;
         }
 
@@ -1404,34 +1276,11 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                 const lineItemType = estimate.getSublistValue({ sublistId: 'item', fieldId: 'itemtype', line: i }) || '';
                 const lineItemTypeText = estimate.getSublistText({ sublistId: 'item', fieldId: 'itemtype', line: i }) || '';
                 
-                // Log exactly what we're getting including item type
-                log.debug('EXTRACT_LINE_' + i, 
-                    'Line ' + i + ': getValue(item)=' + JSON.stringify(rawItemValue) + 
-                    ' | getText(item)=' + JSON.stringify(rawItemText) +
-                    ' | itemtype=' + lineItemType + '/' + lineItemTypeText);
-                
-                // Determine if itemValue looks numeric (internal ID) or like a SKU
-                const itemValueIsNumeric = rawItemValue && !isNaN(parseInt(rawItemValue, 10));
-                const itemValueLooksLikeSKU = rawItemValue && /^[A-Za-z]/.test(String(rawItemValue));
-                
-                log.debug('EXTRACT_LINE_' + i + '_ANALYSIS',
-                    'itemValueIsNumeric=' + itemValueIsNumeric + 
-                    ', itemValueLooksLikeSKU=' + itemValueLooksLikeSKU +
-                    ', itemType=' + lineItemType +
-                    ', parsed int=' + parseInt(rawItemValue, 10));
-                
                 const item = {
                     line: i + 1,
-                    // Store both values for diagnosis
-                    itemId: rawItemValue,              // This SHOULD be internal ID (numeric)
-                    itemName: rawItemText || '',       // This SHOULD be display name/SKU
-                    itemIdRaw: rawItemValue,           // Keep original for debug
-                    itemIdType: typeof rawItemValue,   // Track type for debug
-                    itemIdIsNumeric: itemValueIsNumeric,
-                    itemIdLooksLikeSKU: itemValueLooksLikeSKU,
-                    // NEW v3.4.0: Item type from estimate line
+                    itemId: rawItemValue,
+                    itemName: rawItemText || '',
                     estimateLineItemType: lineItemType,
-                    estimateLineItemTypeText: lineItemTypeText,
                     description: estimate.getSublistValue({ sublistId: 'item', fieldId: 'description', line: i }) || '',
                     quantity: parseFloat(estimate.getSublistValue({ sublistId: 'item', fieldId: 'quantity', line: i })) || 0,
                     rate: parseFloat(estimate.getSublistValue({ sublistId: 'item', fieldId: 'rate', line: i })) || 0,
@@ -1439,21 +1288,13 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                     productType: '',
                     productTypeRaw: '',
                     productTypeText: '',
-                    productTypeResolutionMethod: '',
-                    // v4.3.34: productCategory removed (used productTypeText for category filtering instead)
                     quoteDescription: '',
+                    quoteProductName: '',
                     productImage: '',
                     features: [],
                     dataSheetUrl: '',
-                    itemType: lineItemType,   // Store item type detected from line
-                    loadMethod: '',
-                    // NEW v3.4.0: Diagnostic fields
-                    diagnostics: {
-                        hasField_custitem_prod_type: null,
-                        fieldAccessMethods: {},
-                        allFieldsOnRecord: [],
-                        loadErrors: []
-                    }
+                    itemType: lineItemType,
+                    loadMethod: ''
                 };
                 
                 debugLog('LineItem', 'Line ' + (i + 1) + ' extracted', {
@@ -1468,22 +1309,7 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                 items.push(item);
             }
             
-            // Summary log
-            const numericIds = items.filter(function(i) { return i.itemIdIsNumeric; }).length;
-            const skuLikeIds = items.filter(function(i) { return i.itemIdLooksLikeSKU; }).length;
-            
-            log.debug('EXTRACT_SUMMARY', 
-                'Total items: ' + items.length + 
-                ', Numeric IDs: ' + numericIds + 
-                ', SKU-like IDs: ' + skuLikeIds);
-            
-            debugLog('LineItems', 'Extraction complete', {
-                total: items.length,
-                numericIds: numericIds,
-                skuLikeIds: skuLikeIds,
-                sampleItemId: items.length > 0 ? items[0].itemId : 'N/A',
-                sampleItemName: items.length > 0 ? items[0].itemName : 'N/A'
-            });
+            debugLog('LineItems', 'Extraction complete', { total: items.length });
 
             if (items.length > 0) {
                 loadItemCustomFields(items, debugLog);
@@ -1575,23 +1401,9 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                     return;
                 }
                 
-                // Progress logging
-                log.debug('LOAD_PROGRESS', 
-                    'Loading item ' + (index + 1) + ' of ' + items.length + 
-                    ': ID=' + itemId + ', Type=' + itemType + ', Name=' + itemName);
-                
-                debugLog('ItemLoad', 'Loading item ' + (index + 1) + '/' + items.length, {
-                    itemId: itemId,
-                    itemType: itemType,
-                    itemName: itemName
-                });
-                
                 try {
                     // Determine record type from item type
                     var recordType = getRecordTypeFromItemType(itemType);
-                    
-                    log.debug('RECORD_TYPE', 
-                        'Item ' + itemId + ': itemType=' + itemType + ' -> recordType=' + recordType);
                     
                     // Load the item record
                     var itemRecord = record.load({
@@ -1636,102 +1448,26 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                         quoteProductName = itemRecord.getValue({ fieldId: 'custitem_quote_product_name' }) || '';
                     } catch (e) {}
                     
-                    // =====================================================================
-                    // ENHANCED IMAGE FIELD DEBUG LOGGING (v3.6.6)
-                    // =====================================================================
+                    // Load product image (v5.0.0: streamlined)
                     try {
-                        debugLog('IMAGE_PROCESS_START', 'Starting image processing for ' + itemName, { itemId: itemId });
-                        log.debug('IMAGE_PROCESS_START', 'Item ' + itemId + ' (' + itemName + '): Starting image processing');
-                        
-                        // Get raw value
                         var imageFieldRaw = itemRecord.getValue({ fieldId: 'custitem_quote_prod_visual_1' });
-                        productImageRef = imageFieldRaw || '';
-                        
-                        // Debug logging: raw value details
-                        log.debug('IMAGE_FIELD_RAW', 
-                            'Item ' + itemId + ' raw value: ' + JSON.stringify(imageFieldRaw));
-                        
-                        debugLog('ImageField', 'Raw value details for ' + itemName, {
-                            raw: JSON.stringify(imageFieldRaw),
-                            type: typeof imageFieldRaw,
-                            length: imageFieldRaw ? String(imageFieldRaw).length : 0
-                        });
-                        
-                        // Try getText as alternative
                         var imageFieldText = '';
-                        try {
-                            imageFieldText = itemRecord.getText({ fieldId: 'custitem_quote_prod_visual_1' }) || '';
-                            log.debug('IMAGE_FIELD_TEXT', 'Item ' + itemId + ' getText: ' + imageFieldText);
-                            debugLog('ImageField', 'getText result for ' + itemName, { text: imageFieldText });
-                        } catch (textErr) {
-                            log.debug('IMAGE_TEXT_ERROR', 'Item ' + itemId + ' getText failed: ' + textErr.message);
-                            debugLog('ImageField', 'getText failed for ' + itemName, { error: textErr.message });
-                        }
-                        
-                        // Approach 1: Check if it's already a URL
-                        if (productImageRef && typeof productImageRef === 'string' && 
-                            (productImageRef.indexOf('http') === 0 || productImageRef.indexOf('/') === 0)) {
-                            productImageUrl = productImageRef;
-                            log.debug('IMAGE_URL_DIRECT', 'Item ' + itemId + ': Using direct URL: ' + productImageUrl);
-                            debugLog('ImageDirect', 'Direct URL for ' + itemName, { url: productImageUrl });
-                        }
-                        // Approach 2: Try file.load() with the reference (file ID)
-                        else if (productImageRef) {
-                            log.debug('IMAGE_CALLING_GETFILEURL', 'Item ' + itemId + ': Calling getFileUrl with ref=' + productImageRef);
-                            debugLog('ImageFileLoad', 'Calling getFileUrl for ' + itemName, { ref: productImageRef });
-                            
-                            try {
-                                productImageUrl = getFileUrl(productImageRef, debugLog);
-                                log.debug('IMAGE_GETFILEURL_RESULT', 'Item ' + itemId + ': getFileUrl returned: ' + (productImageUrl || 'EMPTY'));
-                                debugLog('ImageFileResult', 'getFileUrl result for ' + itemName, { 
-                                    inputRef: productImageRef, 
-                                    resultUrl: productImageUrl || 'EMPTY' 
-                                });
-                            } catch (fileLoadErr) {
-                                log.error('IMAGE_GETFILEURL_ERROR', 'Item ' + itemId + ': getFileUrl threw error: ' + fileLoadErr.message);
-                                debugLog('ImageFileError', 'getFileUrl error for ' + itemName, { 
-                                    error: fileLoadErr.message,
-                                    stack: fileLoadErr.stack 
-                                });
-                            }
-                        }
-                        // Approach 3: Try getText value if getValue didn't work
-                        else if (imageFieldText && !productImageUrl) {
-                            debugLog('ImageTextFallback', 'Trying getText value for ' + itemName, { text: imageFieldText });
-                            
+                        try { imageFieldText = itemRecord.getText({ fieldId: 'custitem_quote_prod_visual_1' }) || ''; } catch (e) {}
+
+                        if (imageFieldRaw && typeof imageFieldRaw === 'string' &&
+                            (imageFieldRaw.indexOf('http') === 0 || imageFieldRaw.indexOf('/') === 0)) {
+                            productImageUrl = imageFieldRaw;
+                        } else if (imageFieldRaw) {
+                            try { productImageUrl = getFileUrl(imageFieldRaw, debugLog); } catch (e) {}
+                        } else if (imageFieldText) {
                             if (imageFieldText.indexOf('http') === 0 || imageFieldText.indexOf('/') === 0) {
                                 productImageUrl = imageFieldText;
-                                log.debug('IMAGE_TEXT_URL', 'Item ' + itemId + ': Using text as URL: ' + productImageUrl);
-                                debugLog('ImageTextUrl', 'Using getText as URL for ' + itemName, { url: productImageUrl });
                             } else {
-                                try {
-                                    productImageUrl = getFileUrl(imageFieldText, debugLog);
-                                    debugLog('ImageTextFileResult', 'getFileUrl from getText for ' + itemName, { 
-                                        url: productImageUrl || 'EMPTY' 
-                                    });
-                                } catch (textFileErr) {
-                                    debugLog('ImageTextFileError', 'getFileUrl from getText failed for ' + itemName, { 
-                                        error: textFileErr.message 
-                                    });
-                                }
+                                try { productImageUrl = getFileUrl(imageFieldText, debugLog); } catch (e) {}
                             }
-                        } else {
-                            debugLog('ImageNoRef', 'No image reference found for ' + itemName, {});
                         }
-                        
-                        // Final status log
-                        log.debug('IMAGE_FINAL', 'Item ' + itemId + ': Final imageUrl=' + (productImageUrl || 'NONE'));
-                        debugLog('IMAGE_PROCESS_END', 'Image processing complete for ' + itemName, { 
-                            finalUrl: productImageUrl || 'NONE',
-                            hasImage: !!productImageUrl
-                        });
-                        
                     } catch (e) {
-                        log.error('PRODUCT_IMAGE_ERROR', 'Item ' + itemId + ': Failed to load product image: ' + e.message + ', Stack: ' + e.stack);
-                        debugLog('ImageError', 'Image load EXCEPTION for ' + itemName, { 
-                            error: e.message, 
-                            stack: e.stack 
-                        });
+                        log.error('PRODUCT_IMAGE_ERROR', 'Item ' + itemId + ': ' + e.message);
                     }
                     
                     // Get features (fab_1 through fab_6)
@@ -1752,21 +1488,11 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                     
                     // Resolve product type ID to display name
                     var resolvedProductType = prodTypeText;
-                    var resolutionMethod = prodTypeText ? 'getText()' : '';
-                    
                     if (!resolvedProductType && prodTypeId) {
                         var idStr = String(prodTypeId);
-                        if (PRODUCT_TYPE_ID_MAP[idStr]) {
-                            resolvedProductType = PRODUCT_TYPE_ID_MAP[idStr];
-                            resolutionMethod = 'HARDCODED_MAP[' + idStr + ']';
-                        } else {
-                            resolvedProductType = prodTypeId;
-                            resolutionMethod = 'RAW_ID';
-                        }
+                        resolvedProductType = PRODUCT_TYPE_ID_MAP[idStr] || prodTypeId;
                     }
-                    
                     if (!resolvedProductType) {
-                        resolutionMethod = 'NOT_SET';
                         emptyProdTypeCount++;
                     }
                     
@@ -1774,61 +1500,23 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                     item.productType = resolvedProductType;
                     item.productTypeRaw = prodTypeId ? String(prodTypeId) : '';
                     item.productTypeText = prodTypeText;
-                    item.productTypeResolutionMethod = resolutionMethod;
-                    // v4.3.34: productCategory removed (custitem_product_category doesn't exist)
-                    // Category filtering now uses productTypeText (getText of custitem_prod_type)
                     item.quoteDescription = quoteDescription;
-                    item.quoteProductName = quoteProductName;  // v4.3.6: Custom display name for product cards
-                    item.dataSheetUrl = productInfoLink;  // v4.3.40: Product info link from custitem_prod_info_link
-                    item.productImage = productImageUrl;  // Store the resolved URL, not the raw reference
-                    item.productImageRef = productImageRef;  // Keep original reference for debugging
+                    item.quoteProductName = quoteProductName;
+                    item.dataSheetUrl = productInfoLink;
+                    item.productImage = productImageUrl;
                     item.features = features;
                     item.loadMethod = 'RECORD_LOAD';
-                    item.loadSuccess = true;
-                    
-                    // Update description if quote description is available
+
                     if (quoteDescription) {
                         item.description = quoteDescription;
                     }
-                    
+
                     successCount++;
-                    
-                    log.debug('LOAD_SUCCESS', 
-                        'Item ' + itemId + ' (' + itemName + '):' +
-                        ' prodTypeId="' + prodTypeId + '"' +
-                        ', prodTypeText="' + prodTypeText + '"' +
-                        ', resolved="' + resolvedProductType + '"' +
-                        ', method=' + resolutionMethod);
-                    
-                    debugLog('ItemLoaded', itemName, {
-                        itemId: itemId,
-                        prodTypeId: prodTypeId || 'EMPTY',
-                        prodTypeText: prodTypeText || 'EMPTY',
-                        resolved: resolvedProductType || 'EMPTY',
-                        method: resolutionMethod,
-                        featuresCount: features.length,
-                        imageRef: productImageRef || 'EMPTY',
-                        imageUrl: productImageUrl ? 'RESOLVED' : 'EMPTY'
-                    });
                     
                 } catch (loadError) {
                     errorCount++;
-                    
-                    log.error('LOAD_ERROR', 
-                        'Failed to load item ' + itemId + ' (' + itemName + '):' +
-                        '\n  Error: ' + loadError.message +
-                        '\n  Type used: ' + getRecordTypeFromItemType(itemType) +
-                        '\n  Stack: ' + (loadError.stack || 'N/A'));
-                    
+                    log.error('LOAD_ERROR', 'Item ' + itemId + ' (' + itemName + '): ' + loadError.message);
                     item.loadMethod = 'ERROR';
-                    item.loadError = loadError.message;
-                    item.loadSuccess = false;
-                    
-                    debugLog('ItemLoadError', 'FAILED: ' + itemName, {
-                        itemId: itemId,
-                        itemType: itemType,
-                        error: loadError.message
-                    });
                 }
             });
             
@@ -1884,19 +1572,12 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                 // =====================================================================
                 // STEP 1: Try ID-based categorization first (most reliable)
                 // =====================================================================
-                var productTypeId = parseInt(item.productTypeRaw || item.productType || '0', 10);
+                var productTypeId = getProductTypeId(item);
                 var resolvedName = PRODUCT_TYPE_ID_MAP[String(productTypeId)] || '';
                 var matched = false;
                 var matchedCategory = '';
                 var matchMethod = '';
                 
-                log.debug('CATEGORIZE_ITEM', 
-                    'Item #' + (index + 1) + ': ' + item.itemName + 
-                    ' | productTypeRaw="' + (item.productTypeRaw || '') + '"' +
-                    ' | productType="' + (item.productType || '') + '"' +
-                    ' | parsedId=' + productTypeId +
-                    ' | resolvedName="' + resolvedName + '"'
-                );
                 
                 // Check ID against category maps
                 if (productTypeId > 0) {
@@ -1929,13 +1610,6 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                 // go straight to 'Other' - they should only appear in Component Breakdown
                 // =====================================================================
                 if (!matched && productTypeId > 0) {
-                    // Item has a known product type ID but it's not in any category map
-                    // Do NOT try text-based fallback - send to 'Other' (Component Breakdown only)
-                    log.debug('CATEGORIZE_ID_NOT_MAPPED', 
-                        'Item #' + (index + 1) + ': ' + item.itemName + 
-                        ' | productTypeId=' + productTypeId + 
-                        ' | Not in any PRODUCT_CATEGORY_MAP - skipping text fallback, assigning to Other'
-                    );
                     matched = false;  // Will be caught by Step 3
                 }
                 if (!matched && productTypeId === 0) {
@@ -1944,10 +1618,6 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                     var rawProdTypeText = item.productTypeText || '';  // v4.3.34: use productTypeText instead of productCategory
                     var prodTypeText = resolvedName || rawProdType || '';
                     var combinedText = [prodTypeText, rawProdTypeText].filter(function(v) { return v; }).join(' ').toLowerCase().trim();
-                    
-                    log.debug('CATEGORIZE_TEXT_FALLBACK', 
-                        'Item #' + (index + 1) + ': trying text match with "' + combinedText + '"'
-                    );
                     
                     // Check UFH keywords
                     PRODUCT_TYPES.UFH.some(function(keyword) {
@@ -2013,53 +1683,14 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                     matchMethod = 'NO_MATCH';
                 }
                 
-                // Store categorization info on item for debug panel
-                item._categoryInfo = {
-                    productTypeId: productTypeId,
-                    resolvedName: resolvedName,
-                    assignedCategory: matchedCategory,
-                    matchMethod: matchMethod
-                };
-                
-                // Log result
-                log.debug('CATEGORIZE_RESULT', 
-                    'Item #' + (index + 1) + ': ' + item.itemName + 
-                    ' | ID=' + productTypeId + 
-                    ' | Name="' + resolvedName + '"' +
-                    ' | Category=' + matchedCategory + 
-                    ' | Method=' + matchMethod
-                );
-                
-                debugLog('Categorization', 'Item ' + (index + 1) + ': ' + item.itemName, {
-                    productTypeId: productTypeId,
-                    resolvedProductTypeName: resolvedName,
-                    rawProductTypeValue: item.productTypeRaw || '',
-                    assignedCategory: matchedCategory,
-                    matchMethod: matchMethod
-                });
             });
 
-            // Log summary of categorization
-            log.audit('Category Summary (v3.3.0)', 
-                'UFH: ' + groups['Underfloor heating'].length + 
-                ', HP: ' + groups['Heat Pump'].length + 
-                ', Solar: ' + groups['Solar thermal'].length + 
-                ', Comm: ' + groups['Commissioning'].length + 
+            log.audit('Category Summary',
+                'UFH: ' + groups['Underfloor heating'].length +
+                ', HP: ' + groups['Heat Pump'].length +
+                ', Solar: ' + groups['Solar thermal'].length +
+                ', Comm: ' + groups['Commissioning'].length +
                 ', Other: ' + groups['Other'].length);
-            
-            debugLog('Categorization', 'Categorization complete (v3.3.0 ID-based)', {
-                UFH_count: groups['Underfloor heating'].length,
-                HP_count: groups['Heat Pump'].length,
-                Solar_count: groups['Solar thermal'].length,
-                Commissioning_count: groups['Commissioning'].length,
-                Other_count: groups['Other'].length,
-                UFH_items: groups['Underfloor heating'].map(function(i) { 
-                    return i.itemName + ' (ID:' + (i._categoryInfo ? i._categoryInfo.productTypeId : '?') + ')'; 
-                }),
-                Other_items: groups['Other'].map(function(i) { 
-                    return i.itemName + ' (ID:' + (i._categoryInfo ? i._categoryInfo.productTypeId : '?') + ', type:' + (i.productType || 'unknown') + ')'; 
-                })
-            });
 
             return groups;
         }
@@ -2104,8 +1735,7 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             // Filter items that belong to UFH category using ID-based approach (v3.3.0)
             // =====================================================================
             const floorConstructionItems = lineItems.filter(function(item) {
-                // v4.3.31: Strict ID-based matching only for items with valid IDs
-                var productTypeId = parseInt(item.productTypeRaw || item.productType || '0', 10);
+                var productTypeId = getProductTypeId(item);
                 if (productTypeId > 0) {
                     return PRODUCT_CATEGORY_MAP.UFH.indexOf(productTypeId) !== -1;
                 }
@@ -3446,21 +3076,8 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                 html += renderHeatPumpTreeSection(quoteData);
             }
 
-            // Solar thermal (v3.7.8: price breakdown removed)
-            // v4.3.32: Defense-in-depth - re-filter Solar items before rendering
-            // v4.3.33/v4.3.34: Also exclude items with productTypeText matching EXCLUDED_PRODUCT_CATEGORIES
-            var solarItems = groupedItems['Solar thermal'].filter(function(item) {
-                if (hasExcludedCategory(item)) {
-                    log.audit('SOLAR_CATEGORY_FILTER', 'EXCLUDED from Solar product cards (category): ' + item.itemName + ' (productTypeText="' + item.productTypeText + '")');
-                    return false;
-                }
-                var productTypeId = parseInt(item.productTypeRaw || item.productType || '0', 10);
-                if (productTypeId > 0 && PRODUCT_CATEGORY_MAP.SOLAR.indexOf(productTypeId) === -1) {
-                    log.audit('SOLAR_RENDER_FILTER', 'EXCLUDED from Solar product cards: ' + item.itemName + ' (productTypeId=' + productTypeId + ')');
-                    return false;
-                }
-                return true;
-            });
+            // Solar thermal (v5.0.0: consolidated filtering)
+            var solarItems = filterForRender(groupedItems['Solar thermal'], 'SOLAR');
             if (solarItems.length > 0) {
                 // v4.3.38: Solar price = Total quote price (subtotal) minus Commissioning subtotal
                 var commTotal = (categoryTotals['Commissioning'] && categoryTotals['Commissioning'].total) || 0;
@@ -3472,21 +3089,8 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             }
 
 
-            // Commissioning (v3.7.8: price breakdown removed, v3.8.3: updated description)
-            // v4.3.32: Defense-in-depth - re-filter Commissioning items before rendering
-            // v4.3.33/v4.3.34: Also exclude items with productTypeText matching EXCLUDED_PRODUCT_CATEGORIES
-            var commissioningItems = groupedItems['Commissioning'].filter(function(item) {
-                if (hasExcludedCategory(item)) {
-                    log.audit('COMM_CATEGORY_FILTER', 'EXCLUDED from Commissioning product cards (category): ' + item.itemName + ' (productTypeText="' + item.productTypeText + '")');
-                    return false;
-                }
-                var productTypeId = parseInt(item.productTypeRaw || item.productType || '0', 10);
-                if (productTypeId > 0 && PRODUCT_CATEGORY_MAP.COMMISSIONING.indexOf(productTypeId) === -1) {
-                    log.audit('COMM_RENDER_FILTER', 'EXCLUDED from Commissioning product cards: ' + item.itemName + ' (productTypeId=' + productTypeId + ')');
-                    return false;
-                }
-                return true;
-            });
+            // Commissioning (v5.0.0: consolidated filtering)
+            var commissioningItems = filterForRender(groupedItems['Commissioning'], 'COMMISSIONING');
             if (commissioningItems.length > 0) {
                 html += renderCategorySection('commissioning-section', 'Commissioning',
                     'Your quote includes a commissioning visit from one of our specialist Field Engineers. This essential service unlocks the Boiler Upgrade Scheme (BUS) payment and provides a full handover, ensuring complete confidence.',
@@ -3534,26 +3138,8 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             var ufhItemsRaw = quoteData.groupedItems['Underfloor heating'];
             var symbol = quoteData.header.currencySymbol;
             
-            // v4.3.32: Defense-in-depth - re-filter UFH items to ONLY include items
-            // with product type IDs explicitly listed in PRODUCT_CATEGORY_MAP.UFH
-            // v4.3.33/v4.3.34: Also exclude items with productTypeText matching EXCLUDED_PRODUCT_CATEGORIES
-            var ufhItems = ufhItemsRaw.filter(function(item) {
-                // v4.3.33: Exclude items with excluded product categories (e.g., category = "Pump")
-                if (hasExcludedCategory(item)) {
-                    log.audit('UFH_CATEGORY_FILTER', 
-                        'EXCLUDED from UFH product cards (category): ' + item.itemName + 
-                        ' (productTypeText="' + item.productTypeText + '")');
-                    return false;
-                }
-                var productTypeId = parseInt(item.productTypeRaw || item.productType || '0', 10);
-                if (productTypeId > 0 && PRODUCT_CATEGORY_MAP.UFH.indexOf(productTypeId) === -1) {
-                    log.audit('UFH_RENDER_FILTER', 
-                        'EXCLUDED from UFH product cards: ' + item.itemName + 
-                        ' (productTypeId=' + productTypeId + ', not in UFH map)');
-                    return false;
-                }
-                return true;
-            });
+            // v5.0.0: Consolidated category render-filtering
+            var ufhItems = filterForRender(ufhItemsRaw, 'UFH');
             
             
             // v4.3.38: ufhPrice variable removed — UFH section no longer displays a subsection price
@@ -3629,26 +3215,8 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             var header = quoteData.header;
             var categoryTotals = quoteData.categoryTotals['Heat Pump'];
             
-            // v4.3.32: Defense-in-depth - re-filter HP items to ONLY include items
-            // with product type IDs explicitly listed in PRODUCT_CATEGORY_MAP.HEAT_PUMP
-            // v4.3.33/v4.3.34: Also exclude items with productTypeText matching EXCLUDED_PRODUCT_CATEGORIES
-            var hpItems = hpItemsRaw.filter(function(item) {
-                // v4.3.33: Exclude items with excluded product categories (e.g., category = "Pump")
-                if (hasExcludedCategory(item)) {
-                    log.audit('HP_CATEGORY_FILTER', 
-                        'EXCLUDED from HP product cards (category): ' + item.itemName + 
-                        ' (productTypeText="' + item.productTypeText + '")');
-                    return false;
-                }
-                var productTypeId = parseInt(item.productTypeRaw || item.productType || '0', 10);
-                if (productTypeId > 0 && PRODUCT_CATEGORY_MAP.HEAT_PUMP.indexOf(productTypeId) === -1) {
-                    log.audit('HP_RENDER_FILTER', 
-                        'EXCLUDED from HP product cards: ' + item.itemName + 
-                        ' (productTypeId=' + productTypeId + ', not in HP map)');
-                    return false;
-                }
-                return true;
-            });
+            // v5.0.0: Consolidated category render-filtering
+            var hpItems = filterForRender(hpItemsRaw, 'HEAT_PUMP');
             
             // Filter items by sub-category using product type IDs
             // HP Unit: ID 27, ASHP: ID 28, GSHP: ID 29
@@ -3831,7 +3399,7 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                 item.features.slice(0, 6).forEach(function(feature) {
                     featuresHtml += 
 '                    <div class="product-feature">\n' +
-'                        <div class="product-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>\n' +
+'                        <div class="product-feature-icon">' + SVG_CHECKMARK + '</div>\n' +
 '                        <span>' + escapeHtml(feature) + '</span>\n' +
 '                    </div>\n';
                 });
@@ -3846,7 +3414,7 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
                     'onload="console.log(\'[Image Loaded] ' + escapeHtml(item.itemName) + '\');" ' +
                     'style="width: 100%; height: 100%; object-fit: cover;">';
             } else {
-                imageHtml = '<div class="product-image-placeholder"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>';
+                imageHtml = '<div class="product-image-placeholder">' + SVG_IMAGE_PLACEHOLDER + '</div>';
             }
 
             // v4.1.1: Header has title only, description moved into features column for proper grid constraint
@@ -3878,7 +3446,7 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             featuresHtml +
 (item.dataSheetUrl ?
 '            <a href="' + escapeHtml(item.dataSheetUrl) + '" target="_blank" rel="noopener noreferrer" class="view-datasheet">\n' +
-'                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>\n' +
+'                ' + SVG_EXTERNAL_LINK + '\n' +
 '                View more details\n' +
 '            </a>\n' : '') +
 '        </div>\n' +
@@ -3948,7 +3516,7 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             card.benefits.forEach(function(benefit) {
                 benefitsHtml += '<div class="design-benefit-cell">\n' +
                     '<div class="design-benefit-cell-header">' +
-                    '<svg class="tick-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' +
+                    '<svg class="tick-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
                     '<span>' + benefit.title + '</span></div>\n' +
                     '<ul class="design-benefit-cell-bullets">\n';
                 benefit.bullets.forEach(function(bullet) {
@@ -3998,54 +3566,9 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             // Default showPriceBreakdown to true if not specified
             if (showPriceBreakdown === undefined) showPriceBreakdown = true;
             var itemsHtml = '';
+            // v5.0.0: Reuse renderProductCard instead of duplicating card HTML
             items.forEach(function(item) {
-                // Render features/benefits if available
-                var featuresHtml = '';
-                if (item.features && item.features.length > 0) {
-                    featuresHtml = '<div class="product-features-grid">\n';
-                    item.features.slice(0, 6).forEach(function(feature) {
-                        featuresHtml += 
-'                        <div class="product-feature">\n' +
-'                            <div class="product-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>\n' +
-'                            <span>' + escapeHtml(feature) + '</span>\n' +
-'                        </div>\n';
-                    });
-                    featuresHtml += '                    </div>\n';
-                }
-
-                // Product image with onerror fallback - v4.0.9: Full height
-                var imageHtml = '';
-                if (item.productImage) {
-                    imageHtml = '<img src="' + escapeHtml(item.productImage) + '" alt="' + escapeHtml(item.itemName) + '" ' +
-                        'onerror="this.style.display=\'none\';" ' +
-                        'style="width: 100%; height: 100%; object-fit: cover;">';
-                } else {
-                    imageHtml = '<div class="product-image-placeholder"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>';
-                }
-
-                // v4.1.1: Header has title only, description moved into features column for proper grid constraint
-                // v4.3.6: Use custitem_quote_product_name for display, fallback to itemName
-                var categoryDisplayName = escapeHtml(item.quoteProductName || item.itemName);
-                itemsHtml += '\n' +
-'<div class="product-card">\n' +
-'    <div class="product-card-header">\n' +
-'        <h3 class="product-name">' + categoryDisplayName + '</h3>\n' +
-'    </div>\n' +
-'    <div class="product-card-body">\n' +
-'        <div class="product-features-column">\n' +
-(item.description ? '            <p class="product-description">' + escapeHtml(item.description) + '</p>\n' : '') +
-            featuresHtml +
-(item.dataSheetUrl ?
-'            <a href="' + escapeHtml(item.dataSheetUrl) + '" target="_blank" rel="noopener noreferrer" class="view-datasheet">\n' +
-'                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>\n' +
-'                View more details\n' +
-'            </a>\n' : '') +
-'        </div>\n' +
-'        <div class="product-image-column">\n' +
-'            <div class="product-image">' + imageHtml + '</div>\n' +
-'        </div>\n' +
-'    </div>\n' +
-'</div>';
+                itemsHtml += renderProductCard(item);
             });
 
             // Price breakdown (v3.7.8: conditionally rendered based on showPriceBreakdown flag)
@@ -4266,102 +3789,8 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             return html;
         }
 
-        function renderDesignImportanceSection() {
-            // v3.9.3: Fixed credential icons - using simpler, more reliable inline SVGs
-            // Helper function to create credential icon with checkmark badge
-            function createCredentialIcon(iconSvg) {
-                return '<div style="position: relative; display: inline-block; margin-bottom: 12px;">' +
-                    '<div style="width: 70px; height: 70px; display: flex; align-items: center; justify-content: center;">' +
-                    iconSvg +
-                    '</div>' +
-                    '<div style="position: absolute; bottom: 0; right: 0; width: 24px; height: 24px; background: #00857D; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid white;">' +
-                    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
-                    '</div>' +
-                    '</div>';
-            }
-            
-            // Design icon (pencil and ruler)
-            var designIcon = '<svg width="56" height="56" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-                '<rect x="12" y="8" width="20" height="36" rx="1" stroke="#1A1A1A" stroke-width="2"/>' +
-                '<line x1="16" y1="18" x2="28" y2="18" stroke="#1A1A1A" stroke-width="2"/>' +
-                '<line x1="16" y1="26" x2="28" y2="26" stroke="#1A1A1A" stroke-width="2"/>' +
-                '<line x1="16" y1="34" x2="28" y2="34" stroke="#1A1A1A" stroke-width="2"/>' +
-                '<path d="M38 8L48 18L38 52L34 48V12L38 8Z" stroke="#1A1A1A" stroke-width="2" fill="none"/>' +
-                '<circle cx="38" cy="48" r="3" stroke="#00857D" stroke-width="2" fill="#00857D"/>' +
-                '</svg>';
-            
-            // House icon
-            var houseIcon = '<svg width="56" height="56" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-                '<path d="M30 10L8 28V52H52V28L30 10Z" stroke="#1A1A1A" stroke-width="2" fill="none"/>' +
-                '<rect x="24" y="36" width="12" height="16" stroke="#1A1A1A" stroke-width="2" fill="none"/>' +
-                '<line x1="8" y1="28" x2="52" y2="28" stroke="#1A1A1A" stroke-width="2"/>' +
-                '<circle cx="30" cy="18" r="2" fill="#00857D"/>' +
-                '</svg>';
-            
-            // 30+ years icon (laurel wreath with number)
-            var experienceIcon = '<svg width="56" height="56" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-                '<path d="M12 48C14 40 16 32 20 26C18 22 18 16 22 14" stroke="#1A1A1A" stroke-width="2" fill="none"/>' +
-                '<path d="M48 48C46 40 44 32 40 26C42 22 42 16 38 14" stroke="#1A1A1A" stroke-width="2" fill="none"/>' +
-                '<path d="M16 44C18 38 20 34 24 30" stroke="#1A1A1A" stroke-width="2" fill="none"/>' +
-                '<path d="M44 44C42 38 40 34 36 30" stroke="#1A1A1A" stroke-width="2" fill="none"/>' +
-                '<text x="30" y="36" text-anchor="middle" font-size="16" font-weight="bold" fill="#1A1A1A" font-family="Arial, sans-serif">30+</text>' +
-                '</svg>';
-            
-            // Renewable/fan icon
-            var renewableIcon = '<svg width="56" height="56" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-                '<circle cx="30" cy="30" r="18" stroke="#1A1A1A" stroke-width="2" fill="none"/>' +
-                '<circle cx="30" cy="30" r="5" stroke="#1A1A1A" stroke-width="2" fill="none"/>' +
-                '<line x1="30" y1="8" x2="30" y2="12" stroke="#1A1A1A" stroke-width="2"/>' +
-                '<line x1="30" y1="48" x2="30" y2="52" stroke="#1A1A1A" stroke-width="2"/>' +
-                '<line x1="8" y1="30" x2="12" y2="30" stroke="#1A1A1A" stroke-width="2"/>' +
-                '<line x1="48" y1="30" x2="52" y2="30" stroke="#1A1A1A" stroke-width="2"/>' +
-                '<line x1="14.4" y1="14.4" x2="17.2" y2="17.2" stroke="#1A1A1A" stroke-width="2"/>' +
-                '<line x1="42.8" y1="42.8" x2="45.6" y2="45.6" stroke="#1A1A1A" stroke-width="2"/>' +
-                '<line x1="14.4" y1="45.6" x2="17.2" y2="42.8" stroke="#1A1A1A" stroke-width="2"/>' +
-                '<line x1="42.8" y1="17.2" x2="45.6" y2="14.4" stroke="#1A1A1A" stroke-width="2"/>' +
-                '</svg>';
-            
-            return '\n' +
-'<section class="design-importance">\n' +
-'    <div class="design-importance-content">\n' +
-'        <h2>Why is heating design so important</h2>\n' +
-'        <div class="design-importance-with-video">\n' +
-'            <div class="design-importance-text-content">\n' +
-'                <p>Getting optimal performance from your underfloor heating starts with expert design. Unlike traditional high temperature radiator systems, underfloor heating is a low temperature system that is set within the floor, meaning a comprehensive design is key to determining it\'s efficiency and effectiveness.</p>\n' +
-'                <p>To guarantee performance, we create designs that are tailored to the requirements of every project. Each design considers room-by-room heat-loss calculations, heat output needs and the unique features of the property such as insulation levels, ceiling height and glazing.</p>\n' +
-'            </div>\n' +
-'            <div class="design-importance-video">\n' +
-'                <iframe src="https://www.youtube.com/embed/nX_tO-22MOY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>\n' +
-'            </div>\n' +
-'        </div>\n' +
-'        <!-- v3.9.3: Fixed credentials icons section -->\n' +
-'        <div class="design-credentials">\n' +
-'            <div class="credential-item">\n' +
-'                <div class="credential-icon">' + createCredentialIcon(designIcon) + '</div>\n' +
-'                <div class="credential-text">Bespoke in-house<br>heating design</div>\n' +
-'            </div>\n' +
-'            <div class="credential-divider"></div>\n' +
-'            <div class="credential-item">\n' +
-'                <div class="credential-icon">' + createCredentialIcon(houseIcon) + '</div>\n' +
-'                <div class="credential-text">80,000+ UFH<br>systems supplied</div>\n' +
-'            </div>\n' +
-'            <div class="credential-divider"></div>\n' +
-'            <div class="credential-item">\n' +
-'                <div class="credential-icon">' + createCredentialIcon(experienceIcon) + '</div>\n' +
-'                <div class="credential-text">Over 30 years\'<br>heating experience</div>\n' +
-'            </div>\n' +
-'            <div class="credential-divider"></div>\n' +
-'            <div class="credential-item">\n' +
-'                <div class="credential-icon">' + createCredentialIcon(renewableIcon) + '</div>\n' +
-'                <div class="credential-text">8,000+ renewable<br>systems supplied</div>\n' +
-'            </div>\n' +
-'        </div>\n' +
-'    </div>\n' +
-'</section>';
-        }
-
-        // v3.7.1: Removed duplicate renderUpgradesSection that contained "Train with Nu-Heat"
-        // The active renderUpgradesSection is now at the collapsible section with UFH-style product cards
+        // v5.0.0: Removed unused standalone renderDesignImportanceSection
+        // (the inline version in renderProjectSpecSection is used instead)
 
         // What Happens Next Section - v3.7.3 Simplified (images removed)
         function renderNextStepsSection(quoteData) {
@@ -4524,26 +3953,7 @@ define(['N/record', 'N/search', 'N/log', 'N/format', 'N/error', 'N/runtime', 'N/
             return symbols[currency] || '£';
         }
 
-        function extractFirstName(fullName) {
-            if (!fullName) return '';
-            var parts = fullName.trim().split(/[\s,]+/);
-            if (fullName.includes('(')) {
-                return fullName.split('(')[0].trim();
-            }
-            return parts[0];
-        }
-
-        function getInitials(name) {
-            if (!name) return 'NH';
-            var parts = name.trim().split(/\s+/);
-            if (parts.length >= 2) {
-                return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-            }
-            return name.substring(0, 2).toUpperCase();
-        }
-
-        // Note: getFileUrl() is defined earlier (line ~383) and uses file.load() + fileObj.url
-        // DO NOT add a duplicate here - it would override the correct implementation
+        // Note: getFileUrl() is defined earlier and uses file.load() + fileObj.url
 
         return { 
             onRequest: onRequest,
